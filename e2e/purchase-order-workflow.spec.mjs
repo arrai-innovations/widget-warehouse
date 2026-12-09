@@ -33,7 +33,7 @@ test("submitting a draft takes update away from the clerk but not the supervisor
             !response.request().headers()["dry-run"],
     );
     await clerkPage.goto(`/catalog/purchaseorder/submit/${id}`);
-    await clerkPage.getByRole("button", { name: "Yes, continue" }).click();
+    await clerkPage.getByRole("button", { name: "Submit for approval" }).click();
     expect((await executed).status()).toBe(200);
 
     const state = await apiGet(clerkPage, `/routes/catalog/purchaseorder/${id}/?f=workflow_state_code`);

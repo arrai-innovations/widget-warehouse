@@ -34,6 +34,8 @@ vi.mock("@vueda/views/ViewList.vue", async () => {
                                 props.displayFields.map((field) =>
                                     slots[`field(${field})`]?.({
                                         pk: obj.id,
+                                        // Distinct from pk, so the links show which one they use.
+                                        lookupValue: `po-${obj.id}`,
                                         obj,
                                     }),
                                 ),
@@ -65,8 +67,8 @@ describe("DefaultViewList", () => {
             { id: 4 },
         ];
         const html = await render();
-        expect(html).toContain('data-target="1:update"');
-        expect(html).toContain('data-target="2:read"');
+        expect(html).toContain('data-target="po-1:update"');
+        expect(html).toContain('data-target="po-2:read"');
         expect(html.match(/data-target=/g)).toHaveLength(2);
         expect(mocks.listProps.fetchFields).toEqual(["reference", "available_actions"]);
         expect(mocks.listProps.displayFields).toEqual(["update", "reference"]);
@@ -77,8 +79,8 @@ describe("DefaultViewList", () => {
         mocks.actions = ["list", "retrieve"];
         mocks.rows = [{ id: 1, available_actions: ["update", "retrieve"] }];
         const html = await render();
-        expect(html).toContain('data-target="1:read"');
-        expect(html).not.toContain('data-target="1:update"');
+        expect(html).toContain('data-target="po-1:read"');
+        expect(html).not.toContain('data-target="po-1:update"');
     });
 
     it("omits the automatic column for list-only users", async () => {

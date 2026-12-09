@@ -18,7 +18,6 @@ import CardContent from "@vueda/shell/card/CardContent.vue";
 import CardDescription from "@vueda/shell/card/CardDescription.vue";
 import CardHeader from "@vueda/shell/card/CardHeader.vue";
 import CardTitle from "@vueda/shell/card/CardTitle.vue";
-import { storeModelInfo } from "@vueda/stores/storeModelInfo.js";
 import { storeUser } from "@vueda/stores/storeUser.js";
 import { usePageTitle } from "@vueda/use/usePageTitle.js";
 import { COLUMN_TOTALS_PARAM, PAGE_SIZE_PARAM } from "@vueda/utils/constants.js";
@@ -28,7 +27,8 @@ import { computedAsync } from "@vueuse/core";
 import { computed, defineAsyncComponent, markRaw, unref } from "vue";
 import { RouterLink } from "vue-router";
 
-const modelInfoStore = storeModelInfo();
+import { mayList } from "@/mayList.js";
+
 const userStore = storeUser();
 
 usePageTitle(() => ({ title: "Dashboard" }));
@@ -37,7 +37,7 @@ const APP = "catalog";
 
 // Charts load asynchronously so routes without charts do not download Unovis.
 const DashboardPurchasing = defineAsyncComponent(() => import("@/charts/DashboardPurchasing.vue"));
-const canListOrders = computedAsync(async () => userStore.loggedIn && (await mayList("purchaseorder")), false);
+const canListOrders = computedAsync(async () => userStore.loggedIn && (await mayList(APP, "purchaseorder")), false);
 
 const DashboardOrderPipeline = defineAsyncComponent(() => import("@/charts/DashboardOrderPipeline.vue"));
 
@@ -127,13 +127,6 @@ function queryString(params) {
     return `?${new URLSearchParams(params).toString()}`;
 }
 
-async function mayList(model) {
-    // Model info reports only the actions this user is permitted, so this is the server's
-    // own permission answer rather than a guess made from the signed-in role.
-    const info = await modelInfoStore.fetchModelInfo({ app: APP, model });
-    return Boolean(info.actions?.some((action) => action.name === "list"));
-}
-
 /**
  * Resolve one tile: may this user see it, what is its number, and where does it point.
  *
@@ -148,7 +141,9 @@ function resolveTile({ model, params, total }) {
         if (!userStore.loggedIn) {
             return undefined;
         }
-        if (!(await mayList(model))) {
+        // mayList asks model info, the server's own permission answer, rather than guessing
+        // from the signed-in role.
+        if (!(await mayList(APP, model))) {
             return null;
         }
         // One row, because only the envelope matters: every VUEDA list response carries

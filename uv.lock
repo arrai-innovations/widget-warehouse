@@ -787,15 +787,15 @@ wheels = [
 
 [[package]]
 name = "django-allauth"
-version = "65.19.4"
+version = "65.23.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "asgiref" },
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c2/2c/4c7a046f363396093d825df208d1b621ec9591ac30ea4657c26cda5f549c/django_allauth-65.19.4.tar.gz", hash = "sha256:7ea5f0057f91fa25f9ca7814f84aed63a66096b43df073fbdf1ef0167bc92f1d", size = 2293509, upload-time = "2026-09-17T13:29:20.775Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/cd/04/ccb3b481a8e9713806f60c4ab55993dd077be16b357ecd6f0afc47285ebe/django_allauth-65.23.0.tar.gz", hash = "sha256:5e8ca636ef95bd8dc50d715f1f803b79f8121381eb96d243926e0a407c39283c", size = 2362301, upload-time = "2026-11-25T19:04:50.826Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/53/04/7e47e7f33c25f1edbc5d5278fc4cdf1875399eecdcb36b5588c53550f770/django_allauth-65.19.4-py3-none-any.whl", hash = "sha256:a4f13476ad460ab1098af6be41ae72ed1d07498dd4514e05b9daef09a6c1cabd", size = 2075786, upload-time = "2026-09-17T13:27:51.745Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/3e/7dda7f1b5e0f047421806c08586f5aa04a39d4db2f3341d3d3983828c628/django_allauth-65.23.0-py3-none-any.whl", hash = "sha256:f6459e4497cda2ef2401bc8e88a7519f7fd496e008d2895c216ef3c350260670", size = 2125414, upload-time = "2026-11-25T19:04:46.603Z" },
 ]
 
 [package.optional-dependencies]
@@ -1959,7 +1959,7 @@ wheels = [
 
 [[package]]
 name = "vueda"
-version = "3.0.0b2"
+version = "3.0.0b3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansicolors" },
@@ -1999,7 +1999,7 @@ dependencies = [
     { name = "urllib3" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/97/71/bddf1a859941eabd248944ee6dad5c56414a44802b4746fda426d87a66e0/vueda-3.0.0b2-py3-none-any.whl", hash = "sha256:59bb8ce5b42ae4d167f60a34b7735d63d1389d0eb77d366fa0e274dca36a35ec", size = 499263, upload-time = "2026-11-12T20:14:27.114Z" },
+    { url = "https://files.pythonhosted.org/packages/49/96/9f0bdec4f32c063d0b6f6cdba9a4093b41a6949b789784288366f93a407d/vueda-3.0.0b3-py3-none-any.whl", hash = "sha256:3a311f0468660a67b384c981f4e6db6626b000780eee177eaa14e5cfef57f9d7", size = 541414, upload-time = "2026-12-09T17:51:58.131Z" },
 ]
 
 [[package]]
@@ -2013,7 +2013,7 @@ wheels = [
 
 [[package]]
 name = "widget-warehouse-server"
-version = "0.2.4"
+version = "0.3.0"
 source = { virtual = "server" }
 dependencies = [
     { name = "gunicorn" },
@@ -2040,7 +2040,7 @@ requires-dist = [
     { name = "pillow", specifier = ">=12.2.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.2.0,<4" },
     { name = "redis", specifier = ">=7.4.0,<8" },
-    { name = "vueda", specifier = ">=3.0.0b2,<4" },
+    { name = "vueda", specifier = ">=3.0.0b3,<4" },
 ]
 
 [package.metadata.requires-dev]

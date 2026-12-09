@@ -14,8 +14,8 @@ production_settings = get_production_defaults(env)
 locals().update(production_settings)
 
 # DEBUG is false by default, but state it here as well. `vueda update` reads it to decide
-# whether to install dev dependencies and whether to run collectstatic at all, so a
-# deployment config that set it true would quietly change what a deploy does.
+# whether to run collectstatic at all, so a deployment config that set it true would
+# quietly change what a deploy does.
 DEBUG = False
 
 # CACHES comes from base, which reads the same CACHE_URL. Sessions move into it here:

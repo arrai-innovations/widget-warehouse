@@ -54,12 +54,12 @@ const fieldDetailsWithUpdate = computed(() => ({
             row's available_actions chooses the link; the server still enforces
             access. The "read" slot supports explicit model list customizations.
         -->
-        <template #[`field(update)`]="{ pk, obj }">
+        <template #[`field(update)`]="{ lookupValue, obj }">
             <LinkModelView
                 v-if="canPerform(obj, 'update')"
                 :app="app"
                 :model="model"
-                :pk="pk"
+                :pk="lookupValue"
                 view="update"
                 label="Update"
             />
@@ -67,17 +67,17 @@ const fieldDetailsWithUpdate = computed(() => ({
                 v-else-if="canPerform(obj, 'retrieve')"
                 :app="app"
                 :model="model"
-                :pk="pk"
+                :pk="lookupValue"
                 view="read"
                 label="Read"
             />
         </template>
-        <template #[`field(read)`]="{ pk, obj }">
+        <template #[`field(read)`]="{ lookupValue, obj }">
             <LinkModelView
                 v-if="canPerform(obj, 'retrieve')"
                 :app="app"
                 :model="model"
-                :pk="pk"
+                :pk="lookupValue"
                 view="read"
                 label="Read"
             />

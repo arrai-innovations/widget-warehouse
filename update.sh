@@ -2,9 +2,16 @@
 set -e
 
 # The `vueda` CLI defaults DJANGO_SETTINGS_MODULE to config.settings.local when it is
-# unset, and that module forces DEBUG on. Under those settings an update installs dev
-# dependencies and skips collectstatic, so name the deployment's settings module here.
+# unset, and that module forces DEBUG on. Under those settings an update skips
+# collectstatic, so name the deployment's settings module here.
 export DJANGO_SETTINGS_MODULE=config.settings.production
+
+# `vueda update` runs from the VUEDA release already installed, not the one this checkout
+# locks. Releases up to 3.0.0b2 import the project settings before they install packages,
+# so settings that need a newer VUEDA would fail to import. Installing the locked packages
+# first means the update always runs the locked release. Later releases install before
+# they import settings, and the sync they run then finds nothing to change.
+uv sync --frozen --no-dev
 
 uv run --no-sync vueda update --non-interactive
 

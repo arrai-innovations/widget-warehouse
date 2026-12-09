@@ -210,14 +210,13 @@ def test_model_info_reports_the_permitted_actions_and_the_lines_inline(catalog, 
 
 
 @pytest.mark.django_db
-def test_model_info_reports_no_actions_for_a_role_without_access(catalog, seeded_roles):
+def test_model_info_refuses_a_role_without_access(catalog, seeded_roles):
     """
-    The sales roles are granted nothing on purchase orders, so model info should report no
-    actions and the nav should drop the entry rather than the client filtering it out.
+    The sales roles are granted nothing on purchase orders, so model info refuses them and
+    the nav drops the entry rather than the client filtering it out.
     """
     url = reverse("info.model_info-detail", kwargs={"app_label": "catalog", "model": "purchaseorder"})
 
     response = client_for("associate@widgetwarehouse.com").get(f"{url}?{MODEL_INFO_QUERY}")
 
-    assert response.status_code == 200, response.data
-    assert response.data["model_actions"] == []
+    assert response.status_code == 403, response.data
