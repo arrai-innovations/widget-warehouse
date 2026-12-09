@@ -242,7 +242,6 @@ export const formLayouts = {
                 ["total_value", 4],
                 ["workflow_state_name", 4],
                 ["workflow_state_code", 4],
-                ["valid_transitions", 12],
             ],
         },
         {
