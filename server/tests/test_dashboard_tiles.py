@@ -60,9 +60,14 @@ def client_for(email):
 
 
 def may_list(client, model):
-    """The question the page asks before it renders a tile at all."""
+    """
+    The question the page asks before it renders a tile at all. Model info refuses a model on
+    which the user may perform no action, and the page reads that refusal as "cannot list".
+    """
     url = reverse("info.model_info-detail", kwargs={"app_label": "catalog", "model": model})
     response = client.get(f"{url}?f=model_actions&e=model_actions")
+    if response.status_code == 403:
+        return False
     assert response.status_code == 200, response.data
     return any(action["name"] == "list" for action in response.data["model_actions"])
 
