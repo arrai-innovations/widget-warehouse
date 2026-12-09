@@ -17,8 +17,8 @@ defineOptions({ inheritAttrs: false });
 
 <template>
     <DefaultViewList v-bind="{ ...$props, ...$attrs }">
-        <template #[`field(name)`]="{ pk, formatted }">
-            <LinkModelView :app="app" :model="model" :pk="pk" view="read">
+        <template #[`field(name)`]="{ lookupValue, formatted }">
+            <LinkModelView :app="app" :model="model" :pk="lookupValue" view="read">
                 {{ formatted }}
             </LinkModelView>
         </template>
