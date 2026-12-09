@@ -181,8 +181,8 @@ const sections = [
                         </li>
                         <li>
                             Return to the order list, select your draft, and choose <strong>Submit</strong> in the
-                            selection bar. On the confirmation page, choose <strong>Yes, continue</strong> to submit it
-                            for approval. Here, Submit starts the workflow; Update on a form saves its fields.
+                            selection bar. On the confirmation page, choose <strong>Submit for approval</strong> to
+                            submit it. Here, Submit starts the workflow; Update on a form saves its fields.
                         </li>
                     </ol>
                     <p class="callout">
@@ -207,7 +207,8 @@ const sections = [
                         <li>
                             Switch to <strong>Inventory supervisor</strong>. Open <strong>Purchase Orders</strong> and
                             find the reference you recorded. Select the submitted order, choose
-                            <strong>Approve</strong>, then confirm with <strong>Yes, continue</strong>.
+                            <strong>Approve</strong>, then choose <strong>Approve</strong> again on the confirmation
+                            page.
                         </li>
                         <li>
                             Return to <strong>Inventory Records</strong>, select the same stock item, and choose
