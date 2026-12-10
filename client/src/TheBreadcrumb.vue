@@ -10,7 +10,7 @@ import { getCRUDForTo } from "@vueda/router/getCrud.js";
 import { storeModelInfo } from "@vueda/stores/storeModelInfo.js";
 import { storeUser } from "@vueda/stores/storeUser.js";
 import { usePageTitle } from "@vueda/use/usePageTitle.js";
-import { memoizedStartCase } from "@vueda/utils/case.js";
+import { getSentenceTitle, memoizedStartCase } from "@vueda/utils/case.js";
 import { computedAsync } from "@vueuse/core";
 import { computed, unref } from "vue";
 import { RouterLink, useRoute } from "vue-router";
@@ -74,11 +74,11 @@ const modelTitle = computed(() => memoizedStartCase(modelInfo.value?.verboseName
 // The page crumb repeats the page heading, which the routed view contributes through usePageTitle.
 // A view reports an empty title while it loads, so show a skeleton rather than a guess until it
 // settles. Views that never contribute a title fall back to the action and verbose name, the same
-// form VUEDA's detail views use ("Update Purchase Order").
+// form VUEDA's detail views use ("Update purchase order").
 const pageTitle = usePageTitle().current;
 const pageTitleLoading = computed(() => !!pageTitle.value.loading && !pageTitle.value.title);
 const fallbackActionTitle = computed(() =>
-    memoizedStartCase(`${action.value || ""} ${modelInfo.value?.verboseName || model.value || ""}`),
+    `${getSentenceTitle(action.value || "")} ${modelInfo.value?.verboseName || model.value || ""}`.trim(),
 );
 const actionTitle = computed(() => pageTitle.value.title || fallbackActionTitle.value);
 </script>
