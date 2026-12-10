@@ -1959,7 +1959,7 @@ wheels = [
 
 [[package]]
 name = "vueda"
-version = "3.0.0b3"
+version = "3.0.0b4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansicolors" },
@@ -1999,7 +1999,7 @@ dependencies = [
     { name = "urllib3" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/49/96/9f0bdec4f32c063d0b6f6cdba9a4093b41a6949b789784288366f93a407d/vueda-3.0.0b3-py3-none-any.whl", hash = "sha256:3a311f0468660a67b384c981f4e6db6626b000780eee177eaa14e5cfef57f9d7", size = 541414, upload-time = "2026-12-09T17:51:58.131Z" },
+    { url = "https://files.pythonhosted.org/packages/10/11/ce86af8ce53d0f67df9333ff900007ec56599e5e8e72fa01c7cb667bcdb7/vueda-3.0.0b4-py3-none-any.whl", hash = "sha256:74156013fd2074f4bd62a05e2e6b151bbe54a4636572a323f3388ff0d18bb0af", size = 545742, upload-time = "2026-12-10T22:17:01.769Z" },
 ]
 
 [[package]]
@@ -2040,7 +2040,7 @@ requires-dist = [
     { name = "pillow", specifier = ">=12.2.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.2.0,<4" },
     { name = "redis", specifier = ">=7.4.0,<8" },
-    { name = "vueda", specifier = ">=3.0.0b3,<4" },
+    { name = "vueda", specifier = ">=3.0.0b4,<4" },
 ]
 
 [package.metadata.requires-dev]
