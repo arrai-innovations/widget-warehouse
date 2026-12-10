@@ -11,7 +11,10 @@ export DJANGO_SETTINGS_MODULE=config.settings.production
 # so settings that need a newer VUEDA would fail to import. Installing the locked packages
 # first means the update always runs the locked release. Later releases install before
 # they import settings, and the sync they run then finds nothing to change.
-uv sync --frozen --no-dev
+#
+# This runs at the workspace root, where a plain sync installs only the root project (which
+# has no dependencies) and removes the server's packages, so it syncs every member.
+uv sync --frozen --no-dev --all-packages
 
 uv run --no-sync vueda update --non-interactive
 
