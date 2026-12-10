@@ -180,9 +180,10 @@ const sections = [
                             keep the earlier date.
                         </li>
                         <li>
-                            Return to the order list, select your draft, and choose <strong>Submit</strong> in the
-                            selection bar. On the confirmation page, choose <strong>Submit for approval</strong> to
-                            submit it. Here, Submit starts the workflow; Update on a form saves its fields.
+                            Return to the order list, select your draft, and choose
+                            <strong>Submit for approval</strong> in the selection bar, then choose
+                            <strong>Submit for approval</strong> again on the confirmation page. Here, Submit for
+                            approval starts the workflow; Update on a form saves its fields.
                         </li>
                     </ol>
                     <p class="callout">
