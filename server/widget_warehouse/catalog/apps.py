@@ -6,11 +6,12 @@ class CatalogConfig(AppConfig):
     name = "widget_warehouse.catalog"
 
     def ready(self):
-        from vueda.info import register
+        from vueda.info import register, register_serializer
 
         from .serializers import (
             InventoryRecordSerializer,
             PromotionSerializer,
+            PurchaseOrderLineSerializer,
             PurchaseOrderSerializer,
             PurchaseOrderStateCountSerializer,
             SupplierPriceSerializer,
@@ -36,6 +37,7 @@ class CatalogConfig(AppConfig):
         register(InventoryRecordSerializer, InventoryRecordViewSet)
         register(PromotionSerializer, PromotionViewSet)
         register(PurchaseOrderSerializer, PurchaseOrderViewSet)
+        register_serializer(PurchaseOrderLineSerializer)
         register(PurchaseOrderStateCountSerializer, PurchaseOrderStateCountViewSet)
         register(SupplierPriceSerializer, SupplierPriceViewSet)
         register(SupplierSerializer, SupplierViewSet)
