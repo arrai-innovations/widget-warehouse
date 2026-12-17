@@ -1,9 +1,8 @@
 """
 Contract tests for the purchase order's writable inline.
 
-The lines relation is only reachable through the parent order, so these cover the
-behaviour an integrator has to know about it: the expand parameter is what makes a
-nested payload deserialize as objects, and a line left out of an update is deleted.
+The order accepts line objects when the request names lines in the nested write
+parameter. An update deletes any existing line that the submitted list omits.
 """
 
 from datetime import date, timedelta
@@ -29,7 +28,7 @@ from widget_warehouse.catalog.seeding import DemoUsers, PurchaseOrderWorkflow
 
 EXPAND_PARAM = settings.REST_FLEX_FIELDS2["EXPAND_PARAM"]
 FIELDS_PARAM = settings.REST_FLEX_FIELDS2["FIELDS_PARAM"]
-LIST_URL = f"{{}}?{EXPAND_PARAM}=lines"
+WRITE_URL = f"{{}}?{settings.NESTED_WRITE_PARAM}=lines"
 
 # The request the client's storeModelInfo makes for every screen it builds.
 MODEL_INFO_SECTIONS = (
@@ -111,7 +110,7 @@ def test_clerk_creates_an_order_and_its_lines_in_one_request(catalog, seeded_rol
     )
 
     response = client_for("clerk@widgetwarehouse.com").post(
-        LIST_URL.format(reverse("catalog.purchaseorder-list")),
+        WRITE_URL.format(reverse("catalog.purchaseorder-list")),
         payload,
         format="json",
     )
@@ -124,7 +123,7 @@ def test_clerk_creates_an_order_and_its_lines_in_one_request(catalog, seeded_rol
 @pytest.mark.django_db
 def test_update_applies_changed_and_added_lines_and_deletes_omitted_ones(catalog, seeded_roles):
     client = client_for("clerk@widgetwarehouse.com")
-    list_url = LIST_URL.format(reverse("catalog.purchaseorder-list"))
+    list_url = WRITE_URL.format(reverse("catalog.purchaseorder-list"))
     created = client.post(
         list_url,
         order_payload(
@@ -143,7 +142,7 @@ def test_update_applies_changed_and_added_lines_and_deletes_omitted_ones(catalog
     # The kept line carries its id, so it is updated in place. The omitted line's id is
     # absent from the payload, which deletes it.
     response = client.put(
-        LIST_URL.format(reverse("catalog.purchaseorder-detail", args=[order.id])),
+        WRITE_URL.format(reverse("catalog.purchaseorder-detail", args=[order.id])),
         order_payload(
             catalog,
             lines=[
@@ -162,14 +161,15 @@ def test_update_applies_changed_and_added_lines_and_deletes_omitted_ones(catalog
 
 
 @pytest.mark.django_db
-def test_nested_line_objects_without_the_expand_parameter_are_rejected(catalog, seeded_roles):
+@pytest.mark.parametrize("query", ["", f"?{EXPAND_PARAM}=lines"])
+def test_nested_line_objects_require_the_nested_write_parameter(catalog, seeded_roles, query):
     payload = order_payload(
         catalog,
         lines=[{"variant": catalog["small"].id, "quantity_ordered": 120, "unit_price": "12.50"}],
     )
 
     response = client_for("clerk@widgetwarehouse.com").post(
-        reverse("catalog.purchaseorder-list"),
+        reverse("catalog.purchaseorder-list") + query,
         payload,
         format="json",
     )
@@ -181,7 +181,7 @@ def test_nested_line_objects_without_the_expand_parameter_are_rejected(catalog, 
 @pytest.mark.django_db
 def test_sales_roles_cannot_write_purchase_orders(catalog, seeded_roles):
     response = client_for("associate@widgetwarehouse.com").post(
-        LIST_URL.format(reverse("catalog.purchaseorder-list")),
+        WRITE_URL.format(reverse("catalog.purchaseorder-list")),
         order_payload(catalog),
         format="json",
     )

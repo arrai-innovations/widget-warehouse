@@ -179,7 +179,7 @@ def test_a_created_order_reports_its_value_without_a_second_request(orders):
     variant = WidgetVariant.objects.first()
 
     created = client.post(
-        f"{reverse('catalog.purchaseorder-list')}?{EXPAND_PARAM}=lines",
+        f"{reverse('catalog.purchaseorder-list')}?{settings.NESTED_WRITE_PARAM}=lines",
         {
             "reference": "PO-NEW",
             "supplier": orders["two_lines"].supplier_id,

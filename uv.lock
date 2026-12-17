@@ -925,15 +925,6 @@ phonenumberslite = [
 ]
 
 [[package]]
-name = "django-private-storage"
-version = "3.1.3"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/46/82/d4ce6aa4a7e8d9699cef5e04b0d180f60aeaea71a48720c3bc7c43ea417c/django_private_storage-3.1.3.tar.gz", hash = "sha256:b3d1f4660ddac54ce5576473b093f50e7c04f0d065cb64e9bba2d201885792e6", size = 25488, upload-time = "2025-10-05T11:13:35.655Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/2b/44/51d3e9b4bd9375b2690422063dff7b8ecf8cc3ab773828519830e8f2da47/django_private_storage-3.1.3-py3-none-any.whl", hash = "sha256:bac47df9a18be1b0c3c1af4ae903dba1360482ce05579a4f65cdd38adb44fedc", size = 34520, upload-time = "2025-10-05T11:13:34.101Z" },
-]
-
-[[package]]
 name = "django-view-manager"
 version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1098,8 +1089,12 @@ wheels = [
 
 [[package]]
 name = "gunicorn"
-version = "26.2.2"
-source = { git = "https://github.com/benoitc/gunicorn?rev=26.2.2#8d98faa9a13d3399a7bea81b5169e5cd72225395" }
+version = "27.0.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/0e/fc/7fd4bbebc1d17394a5c98f0ef565da3341dbb664748d1bebedefead356ee/gunicorn-27.0.1.tar.gz", hash = "sha256:b1514965361c8b7e8107a80aa2a92636878df1ccfac6dd204a676426e04d9e3e", size = 876901, upload-time = "2026-11-12T22:41:11.334Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f7/46/19ce73424bc4bcac3f0c104950fa776abdfa4515f25104916a62b63b672a/gunicorn-27.0.1-py3-none-any.whl", hash = "sha256:378b26b9a38adcf4592f28828233c1716acc55e833ea06bf48719782efaa0d10", size = 263696, upload-time = "2026-11-12T22:41:09.798Z" },
+]
 
 [[package]]
 name = "h11"
@@ -1959,7 +1954,7 @@ wheels = [
 
 [[package]]
 name = "vueda"
-version = "3.0.0b4"
+version = "3.0.0b5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansicolors" },
@@ -1982,7 +1977,6 @@ dependencies = [
     { name = "django-pghistory" },
     { name = "django-pgtrigger" },
     { name = "django-phonenumber-field", extra = ["phonenumberslite"] },
-    { name = "django-private-storage" },
     { name = "djangorestframework" },
     { name = "drf-flex-fields2" },
     { name = "drf-writable-nested" },
@@ -1999,7 +1993,7 @@ dependencies = [
     { name = "urllib3" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/10/11/ce86af8ce53d0f67df9333ff900007ec56599e5e8e72fa01c7cb667bcdb7/vueda-3.0.0b4-py3-none-any.whl", hash = "sha256:74156013fd2074f4bd62a05e2e6b151bbe54a4636572a323f3388ff0d18bb0af", size = 545742, upload-time = "2026-12-10T22:17:01.769Z" },
+    { url = "https://files.pythonhosted.org/packages/66/61/9d8c3320a0460e0938304f803f44088e64598a5616744c55d2b399399738/vueda-3.0.0b5-py3-none-any.whl", hash = "sha256:f52823ce491a8180ebca709b8226cf75663864e70c0a23f2eac5d1c1208f2b13", size = 573046, upload-time = "2026-12-17T22:14:57.1Z" },
 ]
 
 [[package]]
@@ -2013,7 +2007,7 @@ wheels = [
 
 [[package]]
 name = "widget-warehouse-server"
-version = "0.3.1"
+version = "0.3.2"
 source = { virtual = "server" }
 dependencies = [
     { name = "gunicorn" },
@@ -2036,11 +2030,11 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "gunicorn", git = "https://github.com/benoitc/gunicorn?rev=26.2.2" },
+    { name = "gunicorn", specifier = ">=27.0.1,<28" },
     { name = "pillow", specifier = ">=12.2.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.2.0,<4" },
     { name = "redis", specifier = ">=7.4.0,<8" },
-    { name = "vueda", specifier = ">=3.0.0b4,<4" },
+    { name = "vueda", specifier = ">=3.0.0b5,<4" },
 ]
 
 [package.metadata.requires-dev]

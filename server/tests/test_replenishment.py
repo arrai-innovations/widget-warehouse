@@ -174,13 +174,14 @@ def test_ordinary_po_defaults_price_but_preserves_custom_price(scenario):
         "order_date": "2026-09-20",
         "lines": [{"variant": record.variant_id, "quantity_ordered": 2}],
     }
-    response = client.post(reverse("catalog.purchaseorder-list") + "?e=lines", data, format="json")
+    url = reverse("catalog.purchaseorder-list") + "?nw=lines"
+    response = client.post(url, data, format="json")
     assert response.status_code == 201, response.data
     order = PurchaseOrder.objects.get(reference="DEFAULT-COST")
     assert order.lines.get().unit_price == Decimal("4.25")
     data["reference"] = "CUSTOM-COST"
     data["lines"][0]["unit_price"] = "0.00"
-    assert client.post(reverse("catalog.purchaseorder-list") + "?e=lines", data, format="json").status_code == 201
+    assert client.post(url, data, format="json").status_code == 201
     assert PurchaseOrder.objects.get(reference="CUSTOM-COST").lines.get().unit_price == 0
     price.unit_cost = "10.00"
     price.save()

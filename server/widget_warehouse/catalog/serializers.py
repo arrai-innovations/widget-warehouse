@@ -391,9 +391,8 @@ class PurchaseOrderSerializer(VuedaSerializer):
                     settings.REST_FLEX_FIELDS2["FIELDS_PARAM"]: ("id", "formatted_name"),
                 },
             ),
-            # Writable inline. Expanding "lines" on a write request is what makes the
-            # nested payload deserialize as objects rather than primary keys, and an
-            # existing line left out of that payload is deleted.
+            # With nw=lines, the order accepts nested line objects. An update deletes
+            # any existing line that the submitted list omits.
             "lines": (PurchaseOrderLineSerializer, {"many": True}),
         }
         expandable_fields.update(VuedaSerializer.Meta.expandable_fields)
