@@ -15,6 +15,10 @@ approval flag as well as its contact details.
 VUEDA metadata. Dashboard tiles use the same permission information to decide which
 models to query. No separate menu definition is maintained for each role.
 
+The sales roles may list widgets but not suppliers, so the server sends them a widget's
+supplier as a primary key. `client/src/use/useWidgetFields.js` leaves that field out of
+the widget list and read views for a user who may not list suppliers.
+
 See VUEDA's [permission model](https://vueda.dev/v3/core-concepts/permission-model.html)
 and [row-level filtering](https://vueda.dev/v3/core-concepts/row-level-permission-filtering.html).
 

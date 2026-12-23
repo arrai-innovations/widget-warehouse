@@ -19,6 +19,7 @@ export const ACCOUNTS = {
     clerk: "clerk@widgetwarehouse.com",
     supervisor: "supervisor@widgetwarehouse.com",
     accountant: "accountant@widgetwarehouse.com",
+    associate: "associate@widgetwarehouse.com",
 };
 
 const AUTH_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), ".auth");
