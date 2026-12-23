@@ -31,6 +31,8 @@ pre-commit:
 pre-push:
     commands:
         pysentry-audit:
-            run: uv run pysentry-rs --compact
+            # GHSA-rr9w-vmjp-9cg9 is a Pillow ImageMath crash. Neither this project nor VUEDA
+            # calls ImageMath. The audit reports the advisory again when a fix is released.
+            run: uv run pysentry-rs --compact --ignore-while-no-fix GHSA-rr9w-vmjp-9cg9
         pnpm-audit:
             run: pnpm -C . audit
