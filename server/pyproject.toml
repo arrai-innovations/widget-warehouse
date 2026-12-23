@@ -1,9 +1,9 @@
 [project]
 name = "widget-warehouse-server"
-version = "0.3.2"
+version = "0.3.3"
 requires-python = ">=3.12"
 dependencies = [
-  "vueda >=3.0.0b5,<4",
+  "vueda >=3.0.0b6,<4",
   "psycopg[binary] >=3.2.0,<4",
   "gunicorn >=27.0.1,<28",
   "redis >=7.4.0,<8",
