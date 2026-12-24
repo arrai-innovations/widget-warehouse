@@ -1954,7 +1954,7 @@ wheels = [
 
 [[package]]
 name = "vueda"
-version = "3.0.0b6"
+version = "3.0.0b7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansicolors" },
@@ -1993,7 +1993,7 @@ dependencies = [
     { name = "urllib3" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e5/b2/708313f182fc6294ffc057e9624e87aee913a9de77b78c5ad1b415130f51/vueda-3.0.0b6-py3-none-any.whl", hash = "sha256:21c10f913215df9284011f47296684cd45f7ddc8d207aed26a798bcabbda0c75", size = 587369, upload-time = "2026-12-23T04:05:03.586Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/da/eac49c8b36f70b9de599e83602985d8438e292757b4a355ff0d2f31fd672/vueda-3.0.0b7-py3-none-any.whl", hash = "sha256:c1d0c9df8a575d49a17a1004e17da610faf2284c2e988c94ecc5281bf02960d4", size = 605868, upload-time = "2026-12-24T18:22:00.993Z" },
 ]
 
 [[package]]
@@ -2007,7 +2007,7 @@ wheels = [
 
 [[package]]
 name = "widget-warehouse-server"
-version = "0.3.3"
+version = "0.3.4"
 source = { virtual = "server" }
 dependencies = [
     { name = "gunicorn" },
@@ -2034,7 +2034,7 @@ requires-dist = [
     { name = "pillow", specifier = ">=12.2.0" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3.2.0,<4" },
     { name = "redis", specifier = ">=7.4.0,<8" },
-    { name = "vueda", specifier = ">=3.0.0b6,<4" },
+    { name = "vueda", specifier = ">=3.0.0b7,<4" },
 ]
 
 [package.metadata.requires-dev]
